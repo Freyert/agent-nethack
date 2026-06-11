@@ -1,0 +1,29 @@
+services:
+  nethack:
+    build: ./server
+    image: nethack-arena:simple
+    container_name: nethack-arena
+    ports:
+      - "2222:22"
+    environment:
+      AGENT_COUNT: "8"
+      AGENT_PASSWORD: "letmein"
+    volumes:
+      - sshkeys:/etc/ssh/keys   # persisted host keys across rebuilds
+    restart: unless-stopped
+
+  # Optional: full dgamelaunch variant (multi-user menu, watch mode,
+  # ttyrec recording). Bring up with:  docker compose --profile dgl up
+  dgamelaunch:
+    build: ./dgamelaunch
+    image: nethack-arena:dgl
+    container_name: nethack-arena-dgl
+    profiles: ["dgl"]
+    ports:
+      - "2223:22"
+    environment:
+      DGL_PASSWORD: "nethack"
+    restart: unless-stopped
+
+volumes:
+  sshkeys:

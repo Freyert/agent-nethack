@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs as the `nhgames` user. Creates (or re-attaches to) a tmux session
+# named after the player. The shared socket lives at NH_TMUX_SOCK so a
+# spectator (also running as nhgames via sudo) can list/attach.
+set -eu
+SESSION="${1:?player name required}"
+SOCK=/var/games/nethack/tmux.sock
+exec tmux -S "$SOCK" new-session -A -s "$SESSION" /usr/games/nethack

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Login shell for the `spectator` account. Lists active games, prompts
+# for one to watch, attaches read-only. Loops until the user picks 'q'.
+SOCK=/var/games/nethack/tmux.sock
+clear
+cat <<'BANNER'
+=== NetHack Arena — Spectator ===
+Read-only view of any active game. Detach with Ctrl-b d.
+BANNER
+while true; do
+    echo
+    echo "--- active games ---"
+    sudo -n -u nhgames tmux -S "$SOCK" list-sessions 2>/dev/null \
+        || echo "(none — nobody is playing right now)"
+    echo
+    printf "watch which session? [name / r=refresh / q=quit] > "
+    read -r name || exit 0
+    case "$name" in
+        ""|r|R) continue ;;
+        q|Q) exit 0 ;;
+        *)
+            sudo -n -u nhgames tmux -S "$SOCK" \
+                attach-session -r -t "$name" 2>&1 || {
+                echo "(could not attach to '$name')"
+                sleep 1
+            }
+            ;;
+    esac
+done

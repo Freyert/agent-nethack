@@ -1,0 +1,5 @@
+#!/bin/sh
+# Login shell for agent accounts. Hands off to a shared tmux server
+# (running as the `nhgames` system user) and either attaches to this
+# user's existing game session or creates a new one.
+exec sudo -n -u nhgames /usr/local/bin/nh-play "$USER"

@@ -1,0 +1,4 @@
+# Agent accounts (group nhplayers) may launch their game session as nhgames.
+%nhplayers ALL=(nhgames) NOPASSWD: /usr/local/bin/nh-play
+# Spectator may invoke tmux against the shared socket as nhgames.
+spectator ALL=(nhgames) NOPASSWD: /usr/bin/tmux
